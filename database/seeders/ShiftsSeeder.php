@@ -511,6 +511,59 @@ class ShiftsSeeder extends Seeder
             ['message' => 'Apply code style', 'info' => true],
         ]);
 
+        $shift = Shift::create([
+            'name' => 'Laravel Normalizer',
+            'sku' => 'LN',
+            'type' => 'Laravel',
+            'slug' => 'laravel-normalizer-pr',
+            'published_at' => today(),
+        ]);
+        $shift->commits()->createMany([
+            ['message' => 'Use route model binding'],
+            ['message' => 'Use validated input'],
+            ['message' => 'Replace dynamic `where` methods'],
+            ['message' => 'Enforce a morph map'],
+            ['message' => 'Enable strict mode for models'],
+            ['message' => 'Adopt `#[ObservedBy]` attribute'],
+            ['message' => 'Adopt `#[UsePolicy]` attribute'],
+            ['message' => 'Add PHP type hints'],
+            ['message' => 'Use anonymous components'],
+        ]);
+
+        $shift = Shift::create([
+            'name' => 'Laravel Rust Converter',
+            'sku' => 'RC',
+            'type' => 'Laravel',
+            'slug' => 'convert-laravel-php-to-rust',
+            'published_at' => '2026-12-01',
+        ]);
+        $shift->commits()->createMany([
+            ['message' => 'Add Laravel Rust skeleton'],
+            ['message' => 'Convert middleware configuration'],
+            ['message' => 'Convert models'],
+            ['message' => 'Convert routes and controllers'],
+            ['message' => 'Convert test suite'],
+            ['message' => 'Carry over `ENV` variables'],
+            ['message' => 'Add migration plan'],
+        ]);
+
+        $shift = Shift::create([
+            'name' => 'Laravel Go Converter',
+            'sku' => 'GC',
+            'type' => 'Laravel',
+            'slug' => 'convert-laravel-php-to-go',
+            'published_at' => '2026-12-02',
+        ]);
+        $shift->commits()->createMany([
+            ['message' => 'Add Laravel Go skeleton'],
+            ['message' => 'Convert middleware configuration'],
+            ['message' => 'Convert models'],
+            ['message' => 'Convert routes and controllers'],
+            ['message' => 'Convert test suite'],
+            ['message' => 'Carry over `ENV` variables'],
+            ['message' => 'Add migration plan'],
+        ]);
+
         // Lumen
         $shift = Shift::create([
             'name' => 'Lumen to Laravel Shift',

@@ -20,6 +20,19 @@ function commit_sha(): string
     return substr(str_shuffle('abcdef0123456789'), 0, 7);
 }
 
+function commit_count(Shift $shift): int
+{
+    static $counts = [];
+
+    $count = $shift->commits->count();
+
+    if ($shift->sku === 'SP' || $count === 1) {
+        return $count;
+    }
+
+    return $counts[$shift->id] ??= max($count, in_array($shift->sku, ['GC', 'RC']) ? rand(15, 20) : rand(7, 12));
+}
+
 function files_changed($shift): int
 {
     if ($shift->sku === 'SP') {
@@ -51,6 +64,10 @@ function plus_changes(Shift $shift): int
         return 1107;
     }
 
+    if (in_array($shift->sku, ['GC', 'RC'])) {
+        return rand(15600, 16100);
+    }
+
     return rand(80, 200);
 }
 
@@ -62,6 +79,10 @@ function minus_changes(Shift $shift): int
 
     if ($shift->sku === '10') {
         return 1403;
+    }
+
+    if (in_array($shift->sku, ['GC', 'RC'])) {
+        return rand(15400, 15900);
     }
 
     if (in_array($shift->sku, ['10', '11', 'LS'])) {
