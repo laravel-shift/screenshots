@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Shift;
 use Illuminate\Console\Command;
 use Spatie\Browsershot\Browsershot;
-use Spatie\Image\Image;
 
 class TakeScreenshot extends Command
 {
@@ -24,16 +23,11 @@ class TakeScreenshot extends Command
 
             $html = view('shift.show', ['shift' => $shift])->render();
 
-            $path = public_path('images/screenshots/'.$filename);
-
             Browsershot::html($html)
                 ->windowSize(1200, 628)
                 ->deviceScaleFactor(2)
-                ->save($path);
-
-            Image::load($path)
-                ->optimize()
-                ->save();
+                ->setScreenshotType('webp', 70)
+                ->save(public_path('images/screenshots/'.$filename));
         }
 
         return 0;
