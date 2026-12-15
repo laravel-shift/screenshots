@@ -26,7 +26,7 @@ function commit_count(Shift $shift): int
 
     $count = $shift->commits->count();
 
-    if ($shift->sku === 'SP' || $count === 1) {
+    if ($count < 7) {
         return $count;
     }
 
