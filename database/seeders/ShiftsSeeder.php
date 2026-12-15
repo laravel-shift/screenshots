@@ -502,7 +502,7 @@ class ShiftsSeeder extends Seeder
             'name' => 'Laravel PreShift',
             'sku' => 'PS',
             'type' => 'Laravel',
-            'slug' => 'upgrade-laravel-guide',
+            'slug' => 'upgrade-laravel-guide-pr',
             'published_at' => '2024-10-01',
         ]);
         $shift->commits()->createMany([
@@ -741,7 +741,7 @@ class ShiftsSeeder extends Seeder
             'name' => 'PSR-4 Shift',
             'sku' => 'P4',
             'type' => 'PHP',
-            'slug' => 'automate-php-psr2-pr',
+            'slug' => 'automate-php-psr4-pr',
             'published_at' => today(),
         ]);
         $shift->commits()->createMany([
@@ -888,7 +888,7 @@ class ShiftsSeeder extends Seeder
             'name' => 'Mockery to Double Converter',
             'sku' => 'TD',
             'type' => 'PHP',
-            'slug' => 'mockery-test-double-converter',
+            'slug' => 'convert-mockery-test-double-pr',
             'published_at' => today()->addDay(),
         ]);
         $shift->commits()->createMany([
