@@ -20,7 +20,7 @@ $source = Arr::random(['main', 'master', 'develop', 'dev']);
             </span>
             <span class="ml-2 text-gray-600">
                 <span class="font-bold">jasonmccreary</span>
-                merged {{ $shift->commits->count() }} commits into
+                merged {{ commit_count($shift) }} commits into
                 <span class="font-mono p-1 rounded-md bg-github-branch-bg text-github-branch-fg text-xs">{{ $source }}</span>
                 from
                 <span class="font-mono p-1 rounded-md bg-github-branch-bg text-github-branch-fg text-xs">{{ $shift->sku === 'SP' ? 'shift-ci-v' . Str::between($shift->name, ' ', ' ') : 'shift-' . $number }}</span>
@@ -45,7 +45,7 @@ $source = Arr::random(['main', 'master', 'develop', 'dev']);
                         <path fill-rule="evenodd" d="M10.5 7.75a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm1.43.75a4.002 4.002 0 01-7.86 0H.75a.75.75 0 110-1.5h3.32a4.001 4.001 0 017.86 0h3.32a.75.75 0 110 1.5h-3.32z"></path>
                     </svg>
                     <span>Commits</span>
-                    <span class="px-2 py-1 bg-gray-100 rounded-full text-sm">{{ $shift->commits->count() }}</span>
+                    <span class="px-2 py-1 bg-gray-100 rounded-full text-sm">{{ commit_count($shift) }}</span>
                 </a>
 
                 <span class="-m-px px-4 py-2 space-x-1 text-gray-600">
