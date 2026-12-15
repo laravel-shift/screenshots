@@ -544,7 +544,7 @@ class ShiftsSeeder extends Seeder
             ['message' => 'Convert routes and controllers'],
             ['message' => 'Convert test suite'],
             ['message' => 'Carry over `ENV` variables'],
-            ['message' => 'Add migration plan'],
+            ['message' => 'AI migration prompts'],
         ]);
 
         $shift = Shift::create([
@@ -561,7 +561,7 @@ class ShiftsSeeder extends Seeder
             ['message' => 'Convert routes and controllers'],
             ['message' => 'Convert test suite'],
             ['message' => 'Carry over `ENV` variables'],
-            ['message' => 'Add migration plan'],
+            ['message' => 'AI migration prompts'],
         ]);
 
         // Lumen
