@@ -499,6 +499,18 @@ class ShiftsSeeder extends Seeder
         ]);
 
         $shift = Shift::create([
+            'name' => 'Guzzle to HTTP Client',
+            'sku' => 'GH',
+            'type' => 'Laravel',
+            'slug' => 'convert-guzzle-http-client-pr',
+            'published_at' => today(),
+        ]);
+        $shift->commits()->createMany([
+            ['message' => 'Use HTTP client for requests'],
+            ['message' => 'Remove `guzzlehttp/guzzle` dependency'],
+        ]);
+
+        $shift = Shift::create([
             'name' => 'Laravel PreShift',
             'sku' => 'PS',
             'type' => 'Laravel',
